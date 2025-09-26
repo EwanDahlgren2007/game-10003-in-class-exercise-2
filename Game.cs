@@ -8,32 +8,44 @@ namespace MohawkGame2D
 
     public class Game
     {
+        int count = 100;
 
+        // make empty arrays for x and y positions with 100 slots
+        float[] xCoords = new float[100];
+        float[] yCoords = new float[100];
         public void Setup()
         {
             Window.SetSize(400, 400);
             Window.SetTitle("Coloured Circles");
             Window.TargetFPS = 60;
+
+            // generate 100 x,y pairs of positions
+            for (int i = 0; i < count; i++)
+            {
+                xCoords[i] = Random.Float(0, 400);
+                yCoords[i] = Random.Float(0, 400);
+            }
         }
 
 
         public void Update()
         {
-            Window.ClearBackground(Color.White);
-
-            int[] xCoords = [25, 75, 125];
-            int[] yCoords = [300, 200, 100];
-            Color[] colors = [Color.Red, Color.Yellow, Color.Green];
-
-            for (int i = 0; i < 3; i++)
+            for (int i = 0; i < count; i++)
             {
-                Draw.FillColor = colors[i];
+                Window.ClearBackground(Color.White);
 
-                float x = xCoords[i]; // 25, 75, 125
-                float y = yCoords[i]; // 300, 200, 100
+                Draw.FillColor = Color.Blue;
 
-                Draw.Circle(x, y, 25);
+                xCoords[i] = 1.0f * Time.DeltaTime;
+
+                float x = xCoords[i];
+                float y = yCoords[i];
+
+                Draw.Circle(x, y, 25.0f);
             }
+
+            
+
         }
     }
 
